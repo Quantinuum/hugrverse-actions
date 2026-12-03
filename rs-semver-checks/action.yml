@@ -22,7 +22,7 @@ runs:
         echo "This action must not run from pull_request_target."
         exit 1
 
-    - name: Checkout PR's head
+    - name: Checkout triggering candidate
       uses: actions/checkout@v6
       with:
         ref: ${{ github.sha }}
@@ -38,7 +38,7 @@ runs:
         PR_HEAD_SHA=$(git rev-parse "HEAD")
         if [ -z "$BASELINE_INPUT" ]; then
           # Compute the actual sha of the baseline commit.
-          BASELINE_REV=$(git rev-parse "HEAD^1")
+          BASELINE_REV=$(git rev-parse --verify "HEAD^1")
         else
           BASELINE_REV="$BASELINE_INPUT"
         fi
